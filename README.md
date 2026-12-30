@@ -6,6 +6,8 @@ Turns on an LG webOS TV and switches it to your SteamOS PC's HDMI input when:
 - you press the Steam button (or a gamepad's guide button) while the PC is on
 - the PC resumes from sleep
 
+**No HDMI-CEC needed.** This effectively replaces HDMI-CEC for turning on the TV and switching inputs. It controls the TV over your network, so it works even if your graphics card or adapter doesn't support CEC. It doesn't turn the TV off when the PC sleeps, or handle volume or the TV remote.
+
 It uses only Python's standard library, needs no root, and lives entirely in your home folder, so the read-only filesystem stays on.
 
 The Steam Controller can also turn on the PC itself through the Puck:
