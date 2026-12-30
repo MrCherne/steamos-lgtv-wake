@@ -1,0 +1,10 @@
+[Unit]
+Description=SteamOS LGTV Guide Button Watcher
+
+[Service]
+ExecStart=/usr/bin/env python3 "%h/scripts/lgtvcontrol/lgtv.py" watch-guide
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

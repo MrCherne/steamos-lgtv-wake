@@ -1,0 +1,10 @@
+[Unit]
+Description=SteamOS LGTV Resume Watcher
+
+[Service]
+ExecStart=/usr/bin/env python3 "%h/scripts/lgtvcontrol/lgtv.py" watch-wake
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

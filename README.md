@@ -1,0 +1,50 @@
+# SteamOS LG TV Wake
+
+Turns on an LG webOS TV and switches it to your SteamOS PC's HDMI input when:
+
+- the PC boots
+- you press the Steam button (or a gamepad's guide button) while the PC is on
+- the PC resumes from sleep
+
+It uses only Python's standard library, needs no root, and lives entirely in your home folder, so the read-only filesystem stays on.
+
+Turning on the PC itself with the controller depends on your hardware and BIOS, not on this project.
+(The Steam Controller will turn your PC on via the Puck.)
+
+## Install
+
+1. Turn the TV on. In its settings, allow turning on via Wi-Fi or the network.
+2. Reserve the TV's IP address in your router.
+3. In Desktop Mode, open Konsole and run this without sudo:
+
+       git clone https://github.com/MrCherne/steamos-lgtv-wake
+       cd steamos-lgtv-wake
+       ./install.sh
+
+4. Accept the prompt on the TV within 60 seconds.
+
+To update, run `git pull` and `./install.sh` again. Your settings and pairing are kept.
+
+Settings are in `~/scripts/lgtvcontrol/config.json`. Restart the PC after changing them. If the TV wakes when you do not want it to, set `trigger_on_controller_connect` to `false`.
+
+## Commands
+
+    python3 ~/scripts/lgtvcontrol/lgtv.py status   # TV, pairing and controllers
+    python3 ~/scripts/lgtvcontrol/lgtv.py test     # turn the TV off, then on again
+
+If the TV stops responding, use the **Pair LG TV** desktop shortcut. `./uninstall.sh` removes everything.
+
+## Notes
+
+- Newer LG firmware rejects the signature many tools use for pairing ("403 Pairing rejected: blacklisted certificate detected"). This project sends an unsigned request, approved on the TV.
+- The background services don't log anything. Check them with `systemctl --user status guide-lgtv-watch`.
+- Tested with one LG TV (c5) and a Steam Controller with its Puck.
+- Should also work on Bazzite, but that has not been tested yet. After installing, run the `status` command above and check that your controller is listed as `readable`.
+
+Based on the idea, config format and service layout of [M-Gilly/SteamOS-LGTV-Wake](https://github.com/M-Gilly/SteamOS-LGTV-Wake) (MIT). Steam Controller report layouts come from [SDL](https://github.com/libsdl-org/SDL).
+
+Bugs and pull requests are welcome. Include your TV model, webOS version and controller. Run the tests with `python3 -m unittest discover tests`.
+
+## License
+
+[MIT](LICENSE)

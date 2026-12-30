@@ -1,0 +1,15 @@
+{
+"tv_ip": "192.168.1.50",
+"input_id": "HDMI_1",
+"guide_button_code": 316,
+
+"trigger_on_wake": true,
+"trigger_on_guide_button": true,
+"trigger_on_controller_connect": true,
+
+"hdmi_force_seconds": 10,
+"hdmi_force_interval": 2,
+
+"wake_on_lan": true,
+"network_wait_seconds": 30
+}

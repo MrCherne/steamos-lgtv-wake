@@ -1,0 +1,5 @@
+client.key*
+config.json
+tv_mac
+.on.lock
+__pycache__/

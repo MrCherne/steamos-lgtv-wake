@@ -1,0 +1,11 @@
+[Unit]
+Description=SteamOS LGTV Turn On At Boot
+
+[Service]
+# Type=exec, not oneshot, so waiting for the network never delays startup
+Type=exec
+ExecStart=/usr/bin/env python3 "%h/scripts/lgtvcontrol/lgtv.py" boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target
