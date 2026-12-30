@@ -8,8 +8,12 @@ Turns on an LG webOS TV and switches it to your SteamOS PC's HDMI input when:
 
 It uses only Python's standard library, needs no root, and lives entirely in your home folder, so the read-only filesystem stays on.
 
-Turning on the PC itself with the controller depends on your hardware and BIOS, not on this project.
-(The Steam Controller will turn your PC on via the Puck.)
+The Steam Controller can also turn on the PC itself through the Puck:
+
+- **From sleep:** built into SteamOS 3.8 and later. USB wake may need to be enabled in your BIOS.
+- **From shutdown:** enable USB wake from S5 in your BIOS, if your motherboard has it, and turn off ErP/EuP.
+
+The TV then turns on when the PC boots or wakes.
 
 ## Install
 
