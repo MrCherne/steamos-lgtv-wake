@@ -47,7 +47,7 @@ If the TV stops responding, use the **Pair LG TV** desktop shortcut. `./uninstal
 - Tested with one LG TV (c5) and a Steam Controller with its Puck.
 - Should also work on Bazzite, but that has not been tested yet. After installing, run the `status` command above and check that your controller is listed as `readable`.
 
-Based on the idea, config format and service layout of [M-Gilly/SteamOS-LGTV-Wake](https://github.com/M-Gilly/SteamOS-LGTV-Wake) (MIT). Steam Controller report layouts come from [SDL](https://github.com/libsdl-org/SDL).
+Based on the idea, config format and service layout of [M-Gilly/SteamOS-LGTV-Wake](https://github.com/M-Gilly/SteamOS-LGTV-Wake) (MIT). Thanks also to quickbits910 for [BazziteLGTV](https://github.com/quickbits910/BazziteLGTV), which M-Gilly's project was built on. Steam Controller report layouts come from [SDL](https://github.com/libsdl-org/SDL).
 
 Bugs and pull requests are welcome. Include your TV model, webOS version and controller. Run the tests with `python3 -m unittest discover tests`.
 
